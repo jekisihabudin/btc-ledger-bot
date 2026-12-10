@@ -17,7 +17,12 @@
 #   (+0.50%) or a sharp 4-candle momentum jump (+1.20%), confirmed by the
 #   24-candle trend (close above its close 24 steps ago), sized at 33% of total
 #   holdings. Exit the whole position on an ATR trailing stop (1.25x the mean
-#   14-candle high-low range, ratcheted up from the entry peak). After any exit
+#   10-candle high-low range, ratcheted up from the entry peak).
+#
+# Revision (2026-12-10): ATR lookback 14 -> 10 candles. Same practice-window
+#   score (1.0558, same 7 trades), but the mirror-image down market improves
+#   0.9627 -> 0.9716: the shorter ATR stops the stop from whipsawing a position
+#   out two steps after entry. See STRATEGY.md. After any exit
 #   the asset rests 48 steps (12h) before it may re-enter. The bot mirrors the
 #   ledger exactly (BTC balance, positions, pending fills at the next open with
 #   the 0.3% fee) so its size and balance math match the replay.
@@ -39,7 +44,7 @@ BO_BAND_BP = 50          # breakout must clear the 24-candle high by 0.50%
 MOM_N = 4                # momentum lookback, in candles (1 hour)
 MOM_BP = 120             # momentum jump that also enters: +1.20% in 1 hour
 TREND_N = 24             # trend gate: close must beat its close 24 steps ago
-ATR_N = 14               # ATR lookback, in candles
+ATR_N = 10               # ATR lookback, in candles (2.5h; was 14 — see STRATEGY.md)
 ATR_MULT = 1.25          # trailing stop distance, in ATRs
 BUY_PCT = 33             # entry size, percent of total holdings
 COOLDOWN = 48            # steps an asset rests after an exit (12 hours)
